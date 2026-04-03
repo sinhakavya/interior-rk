@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Our Portfolio — RK Interiors | Premium Interior Design Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Enhanced Portfolio Card Styles - Fully Responsive */
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0;
+      background: #fff;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(41, 118, 176, 0.15);
+    }
+    
+    .portfolio-card-image {
+      position: relative;
+      overflow: hidden;
+      height: 280px;
+      flex-shrink: 0;
+    }
+    
+    .portfolio-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    
+    .portfolio-card:hover .portfolio-card-image img {
+      transform: scale(1.08);
+    }
+    
+    .portfolio-card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(22, 94, 145, 0.9) 0%, rgba(41, 118, 176, 0.85) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    
+    .portfolio-card:hover .portfolio-card-overlay {
+      opacity: 1;
+    }
+    
+    .portfolio-card-overlay a {
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border: 2px solid #fff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+    
+    .portfolio-card-overlay a:hover {
+      background: #fff;
+      color: var(--blue-mid);
+    }
+    
+    .portfolio-card-content {
+      padding: 24px;
+      background: #fff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .portfolio-card-category {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    
+    .portfolio-card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #0d1b2a;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    
+    .portfolio-card-location {
+      font-size: 12px;
+      color: var(--text-muted-rk);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .portfolio-card-location i {
+      font-size: 11px;
+      color: var(--blue-mid);
+    }
+    
+    .portfolio-card-meta {
+      display: flex;
+      gap: 20px;
+      padding-top: 15px;
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+    }
+    
+    .portfolio-card-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted-rk);
+    }
+    
+    .portfolio-card-meta-item i {
+      color: var(--blue-mid);
+      font-size: 12px;
+    }
+    
+    /* Wide card variation */
+    .portfolio-card-wide .portfolio-card-image {
+      height: 350px;
+    }
+    
+    /* Stats Section Enhancement */
+    .stat-card {
+      padding: 35px 20px;
+      background: #fff;
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+      height: 100%;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-mid);
+      box-shadow: 0 15px 30px rgba(41, 118, 176, 0.1);
+    }
+    
+    /* Filter Tabs Enhancement - Responsive */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: none;
+      margin-bottom: 40px;
+    }
+    
+    .tab {
+      padding: 10px 24px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: 500;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      color: var(--text-muted-rk);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .tab.active {
+      background: var(--blue-mid);
+      color: #fff;
+      border-color: var(--blue-mid);
+    }
+    
+    .tab.active::after {
+      display: none;
+    }
+    
+    .tab:hover {
+      background: var(--blue-tint);
+      color: var(--blue-mid);
+    }
+    
+    /* Testimonial Cards */
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 30px;
+      height: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(41, 118, 176, 0.1);
+      border-color: var(--blue-mid);
+    }
+    
+    .testimonial-icon {
+      color: var(--blue-mid);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+    
+    .testimonial-card p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted-rk);
+      margin-bottom: 20px;
+    }
+    
+    .testimonial-author h4 {
+      font-family: "Playfair Display", serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .testimonial-author p {
+      font-size: 11px;
+      color: var(--blue-mid);
+      margin: 0;
+    }
+    
+    /* Responsive Breakpoints */
+    @media (max-width: 1200px) {
+      .portfolio-card-title {
+        font-size: 18px;
+      }
+      .portfolio-card-content {
+        padding: 20px;
+      }
+    }
+    
+    @media (max-width: 991px) {
+      .portfolio-card-image {
+        height: 250px;
+      }
+      .portfolio-card-wide .portfolio-card-image {
+        height: 300px;
+      }
+      .stat-number {
+        font-size: 36px;
+      }
+      .tab {
+        padding: 8px 18px;
+        font-size: 11px;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .portfolio-card-image {
+        height: 220px;
+      }
+      .portfolio-card-wide .portfolio-card-image {
+        height: 260px;
+      }
+      .portfolio-card-title {
+        font-size: 16px;
+      }
+      .portfolio-card-content {
+        padding: 16px;
+      }
+      .portfolio-card-location {
+        font-size: 11px;
+      }
+      .portfolio-card-meta-item {
+        font-size: 10px;
+      }
+      .stat-card {
+        padding: 25px 15px;
+      }
+      .stat-number {
+        font-size: 32px;
+      }
+      .stat-label {
+        font-size: 10px;
+      }
+      .testimonial-card {
+        padding: 20px;
+      }
+      .testimonial-card p {
+        font-size: 13px;
+      }
+      .tab {
+        padding: 6px 14px;
+        font-size: 10px;
+      }
+      .tabs {
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .portfolio-card-image {
+        height: 200px;
+      }
+      .portfolio-card-wide .portfolio-card-image {
+        height: 240px;
+      }
+      .portfolio-card-title {
+        font-size: 15px;
+      }
+      .portfolio-card-content {
+        padding: 14px;
+      }
+      .portfolio-card-meta {
+        gap: 12px;
+      }
+      .stat-number {
+        font-size: 28px;
+      }
+      .stat-card {
+        padding: 20px 12px;
+      }
+      .testimonial-card p {
+        font-size: 12px;
+      }
+      .testimonial-author h4 {
+        font-size: 14px;
+      }
+      .tab {
+        padding: 5px 12px;
+        font-size: 9px;
+      }
+    }
+    
+    /* Loading Spinner */
+    .loading-spinner {
+      text-align: center;
+      padding: 60px 0;
+    }
+    
+    .loading-spinner i {
+      font-size: 40px;
+      color: var(--blue-mid);
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Container Fluid Responsive */
+    .container-fluid {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    
+    @media (max-width: 767px) {
+      .sec {
+        padding: 50px 16px;
+      }
+      .page-hero {
+        padding: 60px 20px 50px;
+      }
+      .page-hero h1 {
+        font-size: 32px;
+      }
+      .page-hero p {
+        font-size: 14px;
+      }
+      .breadcrumb {
+        padding: 10px 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .sec {
+        padding: 40px 12px;
+      }
+      .page-hero {
+        padding: 50px 16px 40px;
+      }
+      .page-hero h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar d-none d-md-flex">
+    <span><i class="fas fa-phone-alt"></i> <a href="tel:+919167602851">+91 9167602851</a></span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-envelope"></i> <a href="mailto:rkinteriors1987@gmail.com">rkinteriors1987@gmail.com</a></span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-map-marker-alt"></i> 72-D, DDA Flats, Minto Road, New Delhi – 110002</span>
+  </div>
+
+  <!-- HEADER -->
+  <header id="hdr">
+    <a href="index.html" class="logo">
+      <img src="./assets/images/logo.png" alt="RK Interiors" height="50" width="150">
+    </a>
+    <nav class="d-none d-lg-flex">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html" class="active">Portfolio</a>
+      <a href="contact.php">Contact</a>
+    </nav>
+    <a href="tel:+919167602851" class="hdr-btn d-none d-lg-inline-block">Call Us</a>
+    <button class="burger d-lg-none" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.php">Contact</a>
+    <a href="tel:+919167602851"><i class="fas fa-phone-alt"></i> +91 9167602851</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <h1>Our <em>Portfolio</em></h1>
+    <p>Explore our finest interior design and construction projects — where creativity meets functionality.</p>
+  </section>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Home</a> / <span>Portfolio</span>
+  </div>
+
+  <!-- FILTER TABS -->
+  <section class="sec" style="padding-bottom: 20px;">
+    <div class="container-fluid px-0">
+      <div class="sec-label">Our Work</div>
+      <h2 class="sec-title mb-4">Featured <em>Projects</em></h2>
+      <div class="tabs" id="projectTabs">
+        <button class="tab active" data-filter="all">All Work</button>
+        <button class="tab" data-filter="residential">Residential</button>
+        <button class="tab" data-filter="commercial">Commercial</button>
+        <button class="tab" data-filter="hospitality">Hospitality</button>
+        <button class="tab" data-filter="office">Office</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS GRID -->
+  <section class="sec" style="padding-top: 0;" id="portfolioGrid">
+    <div class="container-fluid px-0">
+      <div class="row g-4" id="projectsContainer">
+        <div class="col-12 text-center py-5">
+          <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin fa-3x"></i>
+            <p class="mt-3">Loading projects...</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5" id="loadMoreBtn" style="display: none;">
+        <a href="#" class="btn-primary">Load More Projects <i class="fas fa-arrow-down ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT STATS -->
+  <section class="sec sec-light" id="statsSection">
+    <div class="container-fluid px-0">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" id="statProjects">0+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" id="statClients">0+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" id="statYears">0+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <div class="stat-number" id="statAwards">0+</div>
+            <div class="stat-label">Design Awards</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec" id="testimonialsSection">
+    <div class="container-fluid px-0">
+      <div class="sec-label">Testimonials</div>
+      <h2 class="sec-title mb-5">What Our <em>Clients Say</em></h2>
+      <div class="row g-4" id="testimonialsContainer">
+        <div class="col-12 text-center py-5">
+          <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin fa-3x"></i>
+            <p class="mt-3">Loading testimonials...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <h2>Ready to Start<br><em>Your Project?</em></h2>
+    <a href="contact.php" class="btn-white">Get a Free Quote</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-6 col-lg-4 foot-about">
+        <a href="index.html" class="logo text-decoration-none">
+          <img src="./assets/images/logo.png" alt="RK Interiors" height="50" width="150">
+        </a>
+        <p class="mt-3">Creating elegant, functional, and timeless spaces since 1987.</p>
+        <div class="socials mt-3">
+          <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.php">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Interior Design</a></li>
+          <li><a href="services.html">Civil Construction</a></li>
+          <li><a href="services.html">Furniture Design</a></li>
+          <li><a href="services.html">Turnkey Solutions</a></li>
+          <li><a href="services.html">Commercial Spaces</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 foot-col foot-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+919167602851">+91 9167602851</a></p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+918209511600">+91 8209511600</a></p>
+        <p class="mt-3"><i class="fas fa-envelope"></i> <a href="mailto:rkinteriors1987@gmail.com">rkinteriors1987@gmail.com</a></p>
+        <p class="mt-2"><i class="fas fa-map-marker-alt"></i> 72-D, DDA Flats, Mata Sundari Road,<br>Minto Road, New Delhi – 110002</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> RK Interiors. All Rights Reserved.</span>
+      <span>Designed for RK Interiors, New Delhi</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let projectsData = [];
+    let currentFilter = "all";
+    let visibleCount = 6;
+
+    // Load JSON data
+    async function loadData() {
+      try {
+        const response = await fetch('./data/projects.json');
+        const data = await response.json();
+        
+        projectsData = data.projects;
+        
+        // Update stats
+        if (data.stats) {
+          document.getElementById('statProjects').textContent = data.stats.projectsCompleted + '+';
+          document.getElementById('statClients').textContent = data.stats.happyClients + '+';
+          document.getElementById('statYears').textContent = data.stats.yearsExperience + '+';
+          document.getElementById('statAwards').textContent = data.stats.designAwards + '+';
+        }
+        
+        // Render testimonials
+        renderTestimonials(data.testimonials);
+        
+        // Render projects
+        renderProjects();
+        
+      } catch (error) {
+        console.error('Error loading data:', error);
+        document.getElementById('projectsContainer').innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="fas fa-exclamation-circle fa-3x" style="color: var(--blue-mid);"></i>
+            <p class="mt-3">Unable to load projects. Please try again later.</p>
+            <button onclick="location.reload()" class="btn-primary mt-3">Retry</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderTestimonials(testimonials) {
+      const container = document.getElementById('testimonialsContainer');
+      if (!container || !testimonials) return;
+      
+      let html = '';
+      testimonials.forEach(t => {
+        html += `
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="testimonial-card">
+              <div class="testimonial-icon"><i class="fas fa-quote-left"></i></div>
+              <p>"${t.text}"</p>
+              <div class="testimonial-author">
+                <h4>${t.name}</h4>
+                <p>${t.position}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderProjects() {
+      const container = document.getElementById('projectsContainer');
+      if (!container) return;
+      
+      const filtered = currentFilter === "all" ? projectsData : projectsData.filter(p => p.category === currentFilter);
+      const visibleProjects = filtered.slice(0, visibleCount);
+      
+      let html = '';
+      visibleProjects.forEach(project => {
+        // Get short location
+        const locationParts = project.location.split(',');
+        const shortLocation = locationParts.length > 1 ? locationParts[0] : project.location;
+        
+        html += `
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="portfolio-card">
+              <div class="portfolio-card-image">
+                <img src="${project.img}" alt="${project.name}" loading="lazy">
+                <div class="portfolio-card-overlay">
+                  <a href="project-detail.html?slug=${project.slug}">View Project</a>
+                </div>
+              </div>
+              <div class="portfolio-card-content">
+                <span class="portfolio-card-category">${project.cat}</span>
+                <h3 class="portfolio-card-title">${project.name}</h3>
+                <div class="portfolio-card-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span>${shortLocation}</span>
+                </div>
+                <div class="portfolio-card-meta">
+                  <div class="portfolio-card-meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>${project.year}</span>
+                  </div>
+                  <div class="portfolio-card-meta-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>${project.area}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (loadMoreBtn) {
+        loadMoreBtn.style.display = visibleCount >= filtered.length ? 'none' : 'block';
+      }
+    }
+
+    // Setup filter tabs
+    function setupFilters() {
+      const tabs = document.querySelectorAll('.tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          tabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          currentFilter = this.getAttribute('data-filter');
+          visibleCount = 6;
+          renderProjects();
+          // Scroll to projects section
+          document.getElementById('portfolioGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    // Load more functionality
+    document.getElementById('loadMoreBtn')?.addEventListener('click', function(e) {
+      e.preventDefault();
+      const filtered = currentFilter === "all" ? projectsData : projectsData.filter(p => p.category === currentFilter);
+      if (visibleCount < filtered.length) {
+        visibleCount = Math.min(visibleCount + 3, filtered.length);
+        renderProjects();
+      }
+    });
+
+    // Mobile menu close on link click
+    const mobileNav = document.getElementById('mobileNav');
+    const burger = document.getElementById('burger');
+    if (mobileNav && burger) {
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('active');
+          burger.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      });
+    }
+
+    // Initialize
+    loadData().then(() => {
+      setupFilters();
+    });
+  </script>
+</body>
+
+</html>

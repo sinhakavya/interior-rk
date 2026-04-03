@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RK Interiors — Your Ultimate Interior Destination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon.png"> 
+</head>
+
+<body>
+
+  <!-- ═══════════════ TOP BAR ═══════════════ -->
+  <div class="topbar d-none d-md-flex">
+    <span><i class="fas fa-phone-alt"></i> <a href="tel:+919167602851">+91 9167602851</a></span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-envelope"></i> <a href="mailto:rkinteriors1987@gmail.com">rkinteriors1987@gmail.com</a></span>
+    <span class="sep">|</span>
+    <span><i class="fas fa-map-marker-alt"></i> 72-D, DDA Flats, Minto Road, New Delhi – 110002</span>
+  </div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header id="hdr">
+    <a href="index.html" class="logo">
+      <img src="./assets/images/logo.png" alt="RK Interiors" height="50" width="150">
+    </a>
+    <nav class="d-none d-lg-flex">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.php">Contact</a>
+    </nav>
+    <a href="tel:+919167602851" class="hdr-btn d-none d-lg-inline-block">Call Us</a>
+    <button class="burger d-lg-none" id="burger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ═══════════════ MOBILE NAV ═══════════════ -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.php">Contact</a>
+    <a href="tel:+919167602851"><i class="fas fa-phone-alt"></i> +91 9167602851</a>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero" id="home">
+    <div class="overlay">
+      <div class="hero-mesh"></div>
+      <div class="hero-stripe"></div>
+      <div class="hero-inner">
+        <div class="row align-items-center gy-5">
+          <div class="col-12 col-lg-6">
+            <div class="hero-badge">Premium Interior Design Studio</div>
+            <h1>We Design<br>Spaces That<br><em>Inspire You</em></h1>
+            <p class="hero-desc">At RK Interiors, we transform residential and commercial spaces into elegant,
+              functional, and modern environments — blending creativity with precision since 1987.</p>
+            <div class="hero-actions">
+              <a href="portfolio.html" class="btn-primary">Explore Projects</a>
+              <a href="contact.php" class="btn-outline-light">Free Consultation</a>
+            </div>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <div class="hero-cards">
+              <div class="hcard hcard-main">
+                <div class="htag">Featured Project</div>
+                <div class="htitle" id="featuredTitle">Loading...</div>
+                <div class="hsub" id="featuredLocation"></div>
+              </div>
+              <div class="hcard hcard-stat">
+                <div class="hn" id="statProjects">200+</div>
+                <div class="hl">Projects Delivered</div>
+              </div>
+              <div class="hcard hcard-sm">
+                <div class="hn" style="font-size:28px" id="statYears">35+</div>
+                <div class="hl">Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll d-none d-md-flex">
+        <div class="sbar"></div>Scroll to explore
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section class="sec reveal" id="about">
+    <div class="row g-0 align-items-stretch">
+      <div class="col-12 col-lg-6">
+        <div class="about-imgs">
+          <div class="aimg aimg-1"></div>
+          <div class="aimg aimg-2"></div>
+          <div class="exp-tag"><span class="en">35+</span><span class="el">Years of Excellence</span></div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6 about-body">
+        <div class="sec-label">About RK Interiors</div>
+        <h2 class="sec-title">A Premier Interior<br><em>Design Studio</em></h2>
+        <p>RK Interiors is a premier interior design studio specializing in creating elegant, functional, and timeless
+          spaces. We transform residential and commercial environments with innovative designs, premium materials, and
+          meticulous attention to detail.</p>
+        <p>From concept to completion, our team ensures quality craftsmanship, timely delivery, and attention to every
+          detail — because your space deserves perfection.</p>
+        <div class="about-stats row g-3 mt-0">
+          <div class="col-6"><span class="astat-num" id="aboutProjects">200+</span><span class="astat-lbl">Projects Completed</span></div>
+          <div class="col-6"><span class="astat-num" id="aboutClients">150+</span><span class="astat-lbl">Happy Clients</span></div>
+          <div class="col-6"><span class="astat-num" id="aboutAwards">15+</span><span class="astat-lbl">Design Awards</span></div>
+          <div class="col-6"><span class="astat-num" id="aboutYears">35+</span><span class="astat-lbl">Years Experience</span></div>
+        </div>
+        <a href="contact.php" class="btn-primary mt-4 d-inline-block">Get Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICES ═══════════════ -->
+  <section class="sec sec-light reveal" id="services">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5">
+      <div>
+        <div class="sec-label">What We Offer</div>
+        <h2 class="sec-title mb-0">Our <em>Services</em></h2>
+      </div>
+      <a href="services.html" class="btn-primary">All Services</a>
+    </div>
+    <div class="row g-0">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">01</div>
+          <div class="svc-icon"><img src="./assets/gif/interior-design.gif" alt="Interior Design"></div>
+          <h3 class="svc-name">Interior Design</h3>
+          <p class="svc-desc">Complete interior design for homes and offices — from concept boards to the final finishing touch.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">02</div>
+          <div class="svc-icon"><img src="./assets/gif/civil-construction.gif" alt="Civil Construction"></div>
+          <h3 class="svc-name">Civil Construction</h3>
+          <p class="svc-desc">Expert civil works including structural changes, renovations, and full-scale construction management.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">03</div>
+          <div class="svc-icon"><img src="./assets/gif/furniture-design.gif" alt="Furniture Design"></div>
+          <h3 class="svc-name">Furniture Design</h3>
+          <p class="svc-desc">Custom furniture designed and crafted to perfectly complement your space and lifestyle.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">04</div>
+          <div class="svc-icon"><img src="./assets/gif/turnkey-solutions.gif" alt="Turnkey Solutions"></div>
+          <h3 class="svc-name">Turnkey Solutions</h3>
+          <p class="svc-desc">End-to-end project delivery — we manage everything from planning to final handover.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">05</div>
+          <div class="svc-icon"><img src="./assets/gif/commercial-solutions.gif" alt="Commercial Spaces"></div>
+          <h3 class="svc-name">Commercial Spaces</h3>
+          <p class="svc-desc">Transforming offices, showrooms, hotels, and retail spaces with sophisticated design.</p>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="svc-card">
+          <div class="svc-num">06</div>
+          <div class="svc-icon"><img src="./assets/gif/design.gif" alt="Design Consultation"></div>
+          <h3 class="svc-name">Design Consultation</h3>
+          <p class="svc-desc">One-on-one sessions to clarify your vision and build a clear design roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROJECTS SLIDER (DYNAMIC FROM JSON) ═══════════════ -->
+  <section id="projects" class="projects-section reveal">
+    <div class="projects-heading">
+      <div class="sec-label">Our Portfolio</div>
+      <h2 class="sec-title mb-0">Featured <em>Projects</em></h2>
+    </div>
+    <div class="proj-slider-wrap">
+      <div class="swiper proj-slider" id="projSlider">
+        <div class="swiper-wrapper" id="sliderWrapper">
+          <!-- Slides will be dynamically added here -->
+          <div class="swiper-slide">
+            <div class="text-center py-5">
+              <i class="fas fa-spinner fa-spin fa-2x" style="color: var(--blue-mid);"></i>
+              <p class="mt-3">Loading projects...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="proj-arrow proj-arrow--prev" id="projPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="proj-arrow proj-arrow--next" id="projNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="proj-counter">
+        <span id="projCurrent">01</span>
+        <span class="proj-counter-sep"></span>
+        <span id="projTotal">05</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CLIENTS ═══════════════ -->
+  <div class="clients-bar reveal">
+    <div class="cl-label">
+      <small>Trusted by</small>
+      <h3>Our Esteemed<br>Clients</h3>
+    </div>
+    <div class="cl-logos">
+      <span class="cl-logo">Bali Resort</span>
+      <span class="cl-logo">Mara</span>
+      <span class="cl-logo">Real Estate Co.</span>
+      <span class="cl-logo">Studio Twenty</span>
+      <span class="cl-logo">NY City Style</span>
+      <span class="cl-logo">Reliance</span>
+      <span class="cl-logo">MovieMax</span>
+      <span class="cl-logo">Sheela Foam</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CTA BAND ═══════════════ -->
+  <div class="cta-band reveal">
+    <h2>Ready to Transform<br><em>Your Space?</em></h2>
+    <a href="contact.php" class="btn-white">Schedule a Consultation</a>
+  </div>
+
+  <!-- ═══════════════ FAQ SECTION ═══════════════ -->
+  <section class="sec reveal" id="faq">
+    <div class="sec-label">Common Questions</div>
+    <h2 class="sec-title mb-5">Frequently Asked <em>Questions</em></h2>
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>What interior design services do you offer?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>We offer comprehensive interior design services including residential design, commercial spaces, office interiors, hospitality design, turnkey solutions, furniture design, civil construction, and design consultation.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>What is your design process like?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Our design process follows 5 steps: Consultation, Concept Development, Design Presentation, Material Selection, and Project Execution with regular quality checks.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>Do you handle both residential and commercial projects?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, absolutely! With over 35+ years of experience, we have successfully completed 200+ projects including luxury homes, apartments, offices, showrooms, and hotels.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>Do you provide custom furniture?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, we specialize in custom furniture design and manufacturing including modular kitchens, wardrobes, sofas, dining tables, and bespoke furniture pieces.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>How much does interior design cost?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Costs depend on project size and materials selected. Contact us for a free consultation and detailed quote tailored to your requirements.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-icon"><i class="fas fa-question"></i></span>
+            <h4>Do you offer warranty on your work?</h4>
+            <span class="faq-toggle"><i class="fas fa-plus"></i></span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes, we provide comprehensive warranty. Civil work: 5 years, Furniture and fittings: 1-3 years depending on the product.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="faq-cta text-center">
+      <p class="mb-3">Still have questions? We're here to help!</p>
+      <a href="contact.php" class="btn-primary">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-md-6 col-lg-4 foot-about">
+        <a href="index.html" class="logo text-decoration-none">
+          <div class="logo-mark">RK</div>
+          <div class="logo-words">
+            <span class="logo-name" style="color:#fff">RK Interiors</span>
+            <span class="logo-sub" style="color:#8AC0E7">Your Ultimate Interior Destination</span>
+          </div>
+        </a>
+        <p class="mt-3">RK Interiors is a premier interior design studio creating elegant, functional, and timeless spaces across Delhi and India since 1987.</p>
+        <div class="socials mt-3">
+          <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.php">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html">Interior Design</a></li>
+          <li><a href="services.html">Civil Construction</a></li>
+          <li><a href="services.html">Furniture Design</a></li>
+          <li><a href="services.html">Turnkey Solutions</a></li>
+          <li><a href="services.html">Commercial Spaces</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4 foot-col foot-contact">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+919167602851">+91 9167602851</a></p>
+        <p><i class="fas fa-phone-alt"></i> <a href="tel:+918209511600">+91 8209511600</a></p>
+        <p class="mt-3"><i class="fas fa-envelope"></i> <a href="mailto:rkinteriors1987@gmail.com">rkinteriors1987@gmail.com</a></p>
+        <p class="mt-2"><i class="fas fa-map-marker-alt"></i> 72-D, DDA Flats, Mata Sundari Road,<br>Minto Road, New Delhi – 110002</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> RK Interiors. All Rights Reserved.</span>
+      <span>Designed for RK Interiors, New Delhi</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let projectsData = [];
+    let swiperInstance = null;
+
+    // Load data from JSON
+    async function loadData() {
+      try {
+        const response = await fetch('./data/projects.json');
+        const data = await response.json();
+        projectsData = data.projects || [];
+        
+        // Update stats
+        if (data.stats) {
+          // Hero cards stats
+          document.getElementById('statProjects').textContent = data.stats.projectsCompleted + '+';
+          document.getElementById('statYears').textContent = data.stats.yearsExperience + '+';
+          
+          // About section stats
+          document.getElementById('aboutProjects').textContent = data.stats.projectsCompleted + '+';
+          document.getElementById('aboutClients').textContent = data.stats.happyClients + '+';
+          document.getElementById('aboutAwards').textContent = data.stats.designAwards + '+';
+          document.getElementById('aboutYears').textContent = data.stats.yearsExperience + '+';
+          
+          // Hero featured card (show first project or a featured one)
+          if (projectsData.length > 0) {
+            const featured = projectsData[0];
+            document.getElementById('featuredTitle').textContent = featured.fullName || featured.name;
+            document.getElementById('featuredLocation').textContent = featured.cat + ' · ' + featured.location.split(',').pop();
+          }
+        }
+        
+        // Render slider with projects
+        renderSlider();
+        
+      } catch (error) {
+        console.error('Error loading data:', error);
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        if (sliderWrapper) {
+          sliderWrapper.innerHTML = `
+            <div class="swiper-slide">
+              <div class="text-center py-5">
+                <i class="fas fa-exclamation-circle fa-3x" style="color: var(--blue-mid);"></i>
+                <p class="mt-3">Unable to load projects. Please try again later.</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // Render slider with projects from JSON
+    function renderSlider() {
+      const sliderWrapper = document.getElementById('sliderWrapper');
+      if (!sliderWrapper) return;
+      
+      if (projectsData.length === 0) {
+        sliderWrapper.innerHTML = `
+          <div class="swiper-slide">
+            <div class="text-center py-5">
+              <p>No projects found.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      let slidesHtml = '';
+      projectsData.forEach(project => {
+        // Get location short name
+        const locationShort = project.location.split(',').pop().trim();
+        
+        slidesHtml += `
+          <div class="swiper-slide">
+            <div class="proj-slide-inner">
+              <img src="${project.img}" alt="${project.name}">
+              <div class="proj-slide-overlay">
+                <span class="proj-slide-cat">${project.cat} · ${locationShort}</span>
+                <h3 class="proj-slide-name">${project.fullName || project.name}</h3>
+                <a href="project-detail.html?slug=${project.slug}" class="proj-slide-link">View Project <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      sliderWrapper.innerHTML = slidesHtml;
+      
+      // Update total count
+      const totalSlides = projectsData.length;
+      document.getElementById('projTotal').textContent = String(totalSlides).padStart(2, '0');
+      
+      // Initialize or reinitialize Swiper
+      if (swiperInstance) {
+        swiperInstance.destroy(true, true);
+      }
+      
+      swiperInstance = new Swiper('#projSlider', {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        loop: true,
+        speed: 900,
+        grabCursor: true,
+        autoplay: {
+          delay: 4500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        },
+        navigation: {
+          nextEl: '#projNext',
+          prevEl: '#projPrev'
+        },
+        on: {
+          slideChange: function() {
+            const currentEl = document.getElementById('projCurrent');
+            if (currentEl) {
+              currentEl.textContent = String(this.realIndex + 1).padStart(2, '0');
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize
+    loadData();
+  </script>
+   <script src="assets/js/popup-inject.js"></script>
+</body>
+
+</html>
